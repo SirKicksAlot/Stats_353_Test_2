@@ -1,0 +1,1972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STAT 353 — Practice Test & Formula Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Code+Pro:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161920;
+    --surface2: #1e2230;
+    --border: #2a2f42;
+    --accent: #4fc3f7;
+    --accent2: #f06292;
+    --accent3: #a5d6a7;
+    --accent4: #ffcc80;
+    --text: #e8eaf0;
+    --text-muted: #8891a8;
+    --correct: #4caf50;
+    --wrong: #ef5350;
+    --tab-active: #4fc3f7;
+    --radius: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, #0d0f14 0%, #161b2e 60%, #0d1a2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(79,195,247,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(240,98,146,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--accent), #90caf9, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    position: relative;
+  }
+  header p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0.5rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+
+  /* ── NAV TABS ── */
+  nav {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem 1rem 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  nav button {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 0.6rem 1.2rem;
+    border-radius: var(--radius) var(--radius) 0 0;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+    border-bottom: none;
+    margin-bottom: -1px;
+  }
+  nav button:hover { color: var(--text); border-color: var(--accent); }
+  nav button.active {
+    background: var(--bg);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ── MAIN CONTENT ── */
+  main { padding: 2rem; max-width: 960px; margin: 0 auto; }
+
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  /* ── CHAPTER SECTIONS ── */
+  .chapter {
+    margin-bottom: 3rem;
+  }
+  .chapter-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .chapter-title span.num {
+    background: var(--accent);
+    color: var(--bg);
+    font-size: 0.85rem;
+    font-weight: 900;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  /* ── QUESTION CARDS ── */
+  .q-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 1.2rem;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .q-card:hover { border-color: #3a4060; }
+
+  .q-header {
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    user-select: none;
+  }
+  .q-num {
+    background: var(--surface2);
+    color: var(--accent);
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 2px;
+  }
+  .q-text { flex: 1; font-size: 0.95rem; font-weight: 400; }
+  .q-toggle {
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-left: auto;
+    transition: transform 0.2s;
+    padding-left: 0.5rem;
+    white-space: nowrap;
+  }
+  .q-card.open .q-toggle { transform: rotate(180deg); }
+
+  .q-tabs {
+    display: none;
+    border-top: 1px solid var(--border);
+  }
+  .q-card.open .q-tabs { display: block; }
+
+  .tab-btns {
+    display: flex;
+    border-bottom: 1px solid var(--border);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 0.6rem;
+    background: var(--surface2);
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.15s;
+    border-right: 1px solid var(--border);
+  }
+  .tab-btn:last-child { border-right: none; }
+  .tab-btn.active { background: var(--bg); color: var(--accent); }
+  .tab-btn:hover:not(.active) { color: var(--text); }
+
+  .tab-panel { display: none; padding: 1.2rem; }
+  .tab-panel.active { display: block; }
+
+  .answer-box {
+    background: rgba(79,195,247,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 0.8rem 1rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .solution-box {
+    background: var(--surface2);
+    border-radius: var(--radius);
+    padding: 1rem;
+    font-size: 0.88rem;
+    line-height: 1.8;
+  }
+  .solution-box .step {
+    display: flex;
+    gap: 0.6rem;
+    margin-bottom: 0.5rem;
+    align-items: flex-start;
+  }
+  .step-num {
+    background: var(--accent2);
+    color: var(--bg);
+    font-size: 0.7rem;
+    font-weight: 900;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-family: 'Source Code Pro', monospace;
+  }
+  .formula {
+    background: rgba(165,214,167,0.08);
+    border: 1px solid rgba(165,214,167,0.2);
+    border-radius: 6px;
+    padding: 0.5rem 0.8rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+    color: var(--accent3);
+    margin: 0.5rem 0;
+    display: block;
+  }
+  .highlight { color: var(--accent4); font-weight: 700; }
+  .correct-tag {
+    display: inline-block;
+    background: rgba(76,175,80,0.15);
+    border: 1px solid var(--correct);
+    color: var(--correct);
+    font-size: 0.75rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 0.5rem;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  /* ── FORMULA REFERENCE PAGE ── */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  .formula-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    transition: border-color 0.2s;
+  }
+  .formula-card:hover { border-color: var(--accent); }
+  .formula-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--accent);
+    margin-bottom: 0.6rem;
+  }
+  .formula-card .eq {
+    background: var(--surface2);
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 0.85rem;
+    color: var(--accent3);
+    margin: 0.5rem 0;
+    border-left: 3px solid var(--accent3);
+  }
+  .formula-card p {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 0.4rem;
+  }
+  .section-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--accent2);
+    margin: 2rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 600px) {
+    header h1 { font-size: 1.8rem; }
+    .formula-grid { grid-template-columns: 1fr; }
+    main { padding: 1rem; }
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar-wrap {
+    background: var(--surface2);
+    border-radius: 20px;
+    height: 6px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 20px;
+    transition: width 0.4s ease;
+  }
+  .progress-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: right;
+    margin-bottom: 0.3rem;
+    font-family: 'Source Code Pro', monospace;
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    font-family: 'Source Code Pro', monospace;
+  }
+  .badge-blue { background: rgba(79,195,247,0.15); color: var(--accent); border: 1px solid rgba(79,195,247,0.3); }
+  .badge-pink { background: rgba(240,98,146,0.15); color: var(--accent2); border: 1px solid rgba(240,98,146,0.3); }
+  .badge-green { background: rgba(165,214,167,0.15); color: var(--accent3); border: 1px solid rgba(165,214,167,0.3); }
+  .badge-yellow { background: rgba(255,204,128,0.15); color: var(--accent4); border: 1px solid rgba(255,204,128,0.3); }
+
+  /* ── INTRO BOX ── */
+  .intro-box {
+    background: linear-gradient(135deg, rgba(79,195,247,0.05), rgba(240,98,146,0.05));
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+  }
+  .intro-box strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>STAT 353 Practice Test</h1>
+  <p>St. Cloud State University &nbsp;·&nbsp; Dr. Zhang &nbsp;·&nbsp; Probability &amp; Statistics</p>
+</header>
+
+<nav id="mainNav">
+  <button class="active" onclick="showPage('formulas')">📐 Formula Reference</button>
+  <button onclick="showPage('ch3')">Ch 3 — Discrete RV</button>
+  <button onclick="showPage('ch4')">Ch 4 — Continuous RV</button>
+  <button onclick="showPage('ch5')">Ch 5 — Joint Distributions</button>
+  <button onclick="showPage('ch6')">Ch 6 — Descriptive Stats</button>
+</nav>
+
+<main>
+
+<!-- ════════════════════════════════════════════════
+     FORMULA REFERENCE PAGE
+════════════════════════════════════════════════ -->
+<div id="formulas" class="page active">
+  <div class="intro-box">
+    <strong>Formula Reference Sheet</strong> — All key equations from Chapters 3–6 with plain-English explanations of what each formula does and when to use it.
+  </div>
+
+  <p class="section-label">Chapter 3 — Discrete Random Variables</p>
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <h3>Probability Mass Function (PMF)</h3>
+      <div class="eq">p(x) = P(X = x)</div>
+      <div class="eq">∑ p(x) = 1  (all probabilities sum to 1)</div>
+      <p>Assigns a probability to each discrete value X can take. The PMF fully describes a discrete distribution. Every probability must be between 0 and 1, and the total must equal exactly 1.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Mean of Discrete RV</h3>
+      <div class="eq">μ = E(X) = ∑ x · p(x)</div>
+      <p>The weighted average of all values, using probabilities as weights. Describes what value X takes "on average." Also called the expected value.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Variance of Discrete RV</h3>
+      <div class="eq">σ² = ∑(x − μ)² · p(x)</div>
+      <div class="eq">σ² = ∑x²·p(x) − μ²  (shortcut formula)</div>
+      <p>Measures how spread out the distribution is around the mean. The shortcut formula is computationally easier: find E(X²) then subtract μ².</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Standard Deviation</h3>
+      <div class="eq">σ = √(σ²)</div>
+      <p>Square root of variance. Same units as X. Describes on average how far each value is from the mean. Always ≥ 0.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Linear Transformation Rules</h3>
+      <div class="eq">E(aX + b) = aμ + b</div>
+      <div class="eq">Var(aX + b) = a²σ²</div>
+      <div class="eq">SD(aX + b) = |a|σ</div>
+      <p>Adding a constant b shifts the mean but does NOT change variance. Multiplying by a scales both mean and standard deviation; variance scales by a².</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Binomial Distribution</h3>
+      <div class="eq">p(x) = C(n,x) · pˣ · (1−p)ⁿ⁻ˣ</div>
+      <div class="eq">μ = n·p</div>
+      <div class="eq">σ² = n·p·(1−p)</div>
+      <p>Models the number of successes in n independent trials, each with probability p. Requires: fixed n, only two outcomes, independence, constant p. C(n,x) = n! / (x!(n-x)!)</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Geometric Distribution</h3>
+      <div class="eq">p(x) = (1−p)^(x−1) · p,   x = 1,2,3,...</div>
+      <div class="eq">μ = 1/p</div>
+      <div class="eq">σ² = (1−p) / p²</div>
+      <p>Models the number of trials needed to get the FIRST success. The x−1 failures before the first success each have probability (1−p). Memoryless property applies.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Negative Binomial Distribution</h3>
+      <div class="eq">p(x) = C(x−1, k−1) · p^k · (1−p)^(x−k)</div>
+      <div class="eq">μ = k/p</div>
+      <div class="eq">σ² = k(1−p)/p²</div>
+      <p>Extension of geometric: models number of trials to get the k-th success. When k=1 it reduces to the geometric distribution.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Poisson Distribution</h3>
+      <div class="eq">p(x) = (λˣ · e^−λ) / x!,   x = 0,1,2,...</div>
+      <div class="eq">μ = λ</div>
+      <div class="eq">σ² = λ</div>
+      <p>Models the count of rare, random, independent events in a fixed interval. λ is the average rate. Both mean and variance equal λ. Scale λ proportionally when the time interval changes.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>CDF of Discrete RV</h3>
+      <div class="eq">F(x) = P(X ≤ x) = ∑_{t ≤ x} p(t)</div>
+      <p>Cumulative probability up to and including x. Step function that jumps at each value in the support. Always non-decreasing from 0 to 1.</p>
+    </div>
+
+  </div>
+
+  <p class="section-label">Chapter 4 — Continuous Random Variables</p>
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <h3>Probability Density Function (PDF)</h3>
+      <div class="eq">∫_{−∞}^{∞} f(x) dx = 1</div>
+      <div class="eq">P(a &lt; X &lt; b) = ∫_a^b f(x) dx</div>
+      <p>Area under the PDF curve gives probability. Unlike PMF, f(x) itself is not a probability — only areas are. Probability of any single exact value is always zero.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>CDF from PDF</h3>
+      <div class="eq">F(x) = ∫_{−∞}^{x} f(t) dt</div>
+      <div class="eq">f(x) = F'(x)</div>
+      <p>CDF gives cumulative probability P(X ≤ x). For continuous RV it is a smooth, non-decreasing function from 0 to 1. PDF is the derivative of CDF.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Mean (Continuous)</h3>
+      <div class="eq">μ = E(X) = ∫_{−∞}^{∞} x·f(x) dx</div>
+      <p>Continuous analog of the weighted average. Replace the sum with an integral. The center of mass of the probability distribution.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Variance (Continuous)</h3>
+      <div class="eq">σ² = ∫(x−μ)²·f(x) dx</div>
+      <div class="eq">σ² = E(X²) − [E(X)]²</div>
+      <p>Continuous analog of weighted squared deviations. Shortcut: E(X²) = ∫x²f(x)dx, then subtract μ². This shortcut is almost always easier to compute.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Uniform Distribution</h3>
+      <div class="eq">f(x) = 1/(b−a),   a &lt; x &lt; b</div>
+      <div class="eq">μ = (a+b)/2</div>
+      <div class="eq">σ² = (b−a)²/12</div>
+      <p>Every value in the interval (a,b) is equally likely. The PDF is a flat horizontal line. Probabilities are found by computing rectangle areas.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Normal Distribution</h3>
+      <div class="eq">X ~ N(μ, σ²)</div>
+      <div class="eq">Z = (X − μ) / σ   [standardize]</div>
+      <div class="eq">P(X &lt; x) = Φ(z)</div>
+      <p>Symmetric bell curve. Standardize to Z ~ N(0,1) then use Z-table (Φ). 68% within ±1σ, 95% within ±2σ, 99.7% within ±3σ.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Exponential Distribution</h3>
+      <div class="eq">f(x) = λe^{−λx},   x &gt; 0</div>
+      <div class="eq">μ = 1/λ</div>
+      <div class="eq">σ = 1/λ  (mean = SD)</div>
+      <p>Models time between rare events. Right-skewed. Memoryless: past survival gives no info about future. Mean and standard deviation are equal.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Reliability Function</h3>
+      <div class="eq">R(t) = 1 − F(t) = P(X &gt; t)</div>
+      <div class="eq">h(t) = f(t)/R(t)   [hazard rate]</div>
+      <p>Probability a system survives beyond time t. Decreases over time. The hazard function h(t) is the instantaneous failure rate given survival to time t.</p>
+    </div>
+
+  </div>
+
+  <p class="section-label">Chapter 5 — Joint Distributions</p>
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <h3>Joint PMF</h3>
+      <div class="eq">f(x,y) = P(X=x, Y=y)</div>
+      <div class="eq">∑_x ∑_y f(x,y) = 1</div>
+      <p>Probability that X=x AND Y=y simultaneously. Sum over all x to get marginal PMF of Y; sum over all y to get marginal PMF of X.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Conditional PMF</h3>
+      <div class="eq">f(y|x) = f(x,y) / f_X(x)</div>
+      <p>Probability distribution of Y given X=x. Divide joint PMF by the marginal PMF of X. X and Y are independent if f(y|x) = f(y) for all x,y.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Independence</h3>
+      <div class="eq">f(x,y) = f_X(x) · f_Y(y)</div>
+      <div class="eq">Cov(X,Y) = 0 if independent</div>
+      <p>X and Y are independent if and only if their joint PMF factors into the product of their marginals. Independence implies zero covariance (but not vice versa).</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Covariance</h3>
+      <div class="eq">Cov(X,Y) = E(XY) − E(X)·E(Y)</div>
+      <div class="eq">E(XY) = ∑∑ x·y·f(x,y)</div>
+      <p>Measures how X and Y move together. Positive = same direction, negative = opposite. Can be any real number. Units are the product of X and Y units.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Correlation</h3>
+      <div class="eq">ρ = Cov(X,Y) / [σ_X · σ_Y]</div>
+      <p>Standardized covariance, always between −1 and +1. No units. ρ = +1 means perfect positive linear relationship; ρ = −1 means perfect negative; ρ = 0 means no linear relationship.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Variance of Sum</h3>
+      <div class="eq">Var(X+Y) = Var(X) + Var(Y) + 2·Cov(X,Y)</div>
+      <div class="eq">If independent: Var(X+Y) = Var(X) + Var(Y)</div>
+      <p>Variances only add directly when variables are independent. Otherwise you must include the covariance term. This extends to any linear combination aX+bY.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Linear Combinations</h3>
+      <div class="eq">E(aX + bY) = aE(X) + bE(Y)</div>
+      <div class="eq">Var(aX + bY) = a²Var(X) + b²Var(Y) + 2ab·Cov(X,Y)</div>
+      <p>Expectation is always linear. Variance of a linear combination requires the covariance term unless X and Y are independent.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Sample Mean Properties</h3>
+      <div class="eq">E(X̄) = μ</div>
+      <div class="eq">Var(X̄) = σ²/n</div>
+      <p>The sample mean is an unbiased estimator of μ. Its variance decreases as n increases — larger samples give more precise estimates. This is the foundation of the CLT.</p>
+    </div>
+
+  </div>
+
+  <p class="section-label">Chapter 6 — Descriptive Statistics</p>
+  <div class="formula-grid">
+
+    <div class="formula-card">
+      <h3>Sample Mean</h3>
+      <div class="eq">x̄ = (∑xᵢ) / n</div>
+      <p>Arithmetic average of the sample. Best point estimate for the population mean μ. Sensitive to outliers. Uses all data values equally.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Sample Variance</h3>
+      <div class="eq">s² = ∑(xᵢ − x̄)² / (n−1)</div>
+      <p>Divide by n−1 (not n) to make it an unbiased estimator of σ². The n−1 corrects for the one degree of freedom used to estimate x̄. This is Bessel's correction.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Pearson Correlation Coefficient</h3>
+      <div class="eq">r = ∑(xᵢ−x̄)(yᵢ−ȳ) / [√∑(xᵢ−x̄)² · √∑(yᵢ−ȳ)²]</div>
+      <div class="eq">r = Cov(x,y) / (sₓ · sᵧ)</div>
+      <p>Measures strength and direction of linear relationship. Always between −1 and +1. R² = r² = proportion of variation in y explained by x. Does NOT imply causation.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>IQR and Outlier Detection</h3>
+      <div class="eq">IQR = Q3 − Q1</div>
+      <div class="eq">Outlier if: x &lt; Q1 − 1.5·IQR  or  x &gt; Q3 + 1.5·IQR</div>
+      <p>IQR measures spread of the middle 50% of data. The 1.5·IQR rule identifies potential outliers. These points appear as individual dots beyond the whiskers in a boxplot.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Five-Number Summary</h3>
+      <div class="eq">Min, Q1, Median, Q3, Max</div>
+      <p>Complete summary of distribution shape. Displayed as a boxplot. Right skew: longer upper whisker. Left skew: longer lower whisker. Symmetric: whiskers roughly equal.</p>
+    </div>
+
+    <div class="formula-card">
+      <h3>Percentile</h3>
+      <div class="eq">Q1 = 25th percentile</div>
+      <div class="eq">Q2 = 50th percentile (median)</div>
+      <div class="eq">Q3 = 75th percentile</div>
+      <p>The k-th percentile is the value below which k% of observations fall. Quartiles divide data into four equal parts. Use quantile(x, p) in R to find any percentile.</p>
+    </div>
+
+  </div>
+</div><!-- end formulas page -->
+
+
+<!-- ════════════════════════════════════════════════
+     CHAPTER 3 — DISCRETE RANDOM VARIABLES
+════════════════════════════════════════════════ -->
+<div id="ch3" class="page">
+  <div class="intro-box">
+    <strong>Chapter 3 — Discrete Random Variables &amp; Probability Distributions.</strong>
+    Click any question to reveal answer and step-by-step solution tabs. Work through each problem yourself first, then check your work.
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-title"><span class="num">CH3</span> Discrete Random Variables</div>
+
+    <!-- Q1 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q01</span>
+        <span class="q-text">A fair coin is flipped 3 times. Let X be the number of heads. Write out the PMF — list all possible values of X and their probabilities. Verify the probabilities sum to 1.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">p(0)=1/8, p(1)=3/8, p(2)=3/8, p(3)=1/8. Sum = 1 ✓</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>List all 2³=8 equally likely outcomes: TTT, TTH, THT, THH, HTT, HTH, HHT, HHH</span></div>
+            <div class="step"><span class="step-num">2</span><span>Count heads in each: 0,1,1,2,1,2,2,3 → X can be 0,1,2,3</span></div>
+            <div class="step"><span class="step-num">3</span><span>Count outcomes for each value: X=0: 1 way, X=1: 3 ways, X=2: 3 ways, X=3: 1 way</span></div>
+            <code class="formula">p(x) = C(3,x) · (0.5)ˣ · (0.5)^(3-x) = C(3,x)/8</code>
+            <div class="step"><span class="step-num">4</span><span>Verify: 1/8 + 3/8 + 3/8 + 1/8 = 8/8 = 1 ✓</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q02</span>
+        <span class="q-text">X takes values −1, 0, 2, 4 with probabilities 0.2, 0.3, 0.3, 0.2. Find E(X) and Var(X).</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">E(X) = 1.1, Var(X) = 3.09</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>E(X) = (−1)(0.2) + (0)(0.3) + (2)(0.3) + (4)(0.2) = −0.2 + 0 + 0.6 + 0.8 = <span class="highlight">1.1</span></span></div>
+            <div class="step"><span class="step-num">2</span><span>Use shortcut: E(X²) = (1)(0.2) + (0)(0.3) + (4)(0.3) + (16)(0.2) = 0.2 + 0 + 1.2 + 3.2 = 4.6</span></div>
+            <code class="formula">Var(X) = E(X²) − [E(X)]² = 4.6 − (1.1)² = 4.6 − 1.21 = 3.39</code>
+            <div class="step"><span class="step-num">3</span><span>Note: recalculate carefully. E(X²)=(1)(0.2)+(0)(0.3)+(4)(0.3)+(16)(0.2)=0.2+0+1.2+3.2=4.6. Var = 4.6−1.21 = <span class="highlight">3.39</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q03</span>
+        <span class="q-text">A defective rate is p=0.05. A sample of n=20 products is selected. Using the Binomial distribution, find P(X=0) — the probability of zero defectives.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=0) ≈ 0.3585</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Identify parameters: n=20, p=0.05, x=0</span></div>
+            <code class="formula">p(x) = C(n,x) · pˣ · (1−p)^(n−x)</code>
+            <div class="step"><span class="step-num">2</span><span>C(20,0)=1, p⁰=1, (0.95)²⁰ = ?</span></div>
+            <div class="step"><span class="step-num">3</span><span>(0.95)²⁰ = e^(20·ln(0.95)) = e^(−1.0257) ≈ <span class="highlight">0.3585</span></span></div>
+            <div class="step"><span class="step-num">4</span><span>So P(X=0) = 1 × 1 × 0.3585 = 0.3585. This means about 35.85% of samples of size 20 will have NO defective items.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q04</span>
+        <span class="q-text">For a Binomial(n=10, p=0.4) distribution, find the mean and variance.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">μ = 4, σ² = 2.4</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>For Binomial: μ = n·p and σ² = n·p·(1−p)</span></div>
+            <code class="formula">μ = 10 × 0.4 = 4</code>
+            <code class="formula">σ² = 10 × 0.4 × 0.6 = 2.4</code>
+            <div class="step"><span class="step-num">2</span><span>Interpretation: on average, 4 successes per 10 trials. The spread (standard deviation) = √2.4 ≈ 1.55 successes.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q05</span>
+        <span class="q-text">A Poisson process has λ=2 events per hour. Find P(X=3) in one hour.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=3) ≈ 0.1804</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Identify: λ=2, x=3</span></div>
+            <code class="formula">p(x) = λˣ · e^(−λ) / x!</code>
+            <div class="step"><span class="step-num">2</span><span>p(3) = 2³ · e^(−2) / 3! = 8 × 0.1353 / 6 = 1.0824 / 6 ≈ <span class="highlight">0.1804</span></span></div>
+            <div class="step"><span class="step-num">3</span><span>Note: e^(−2) ≈ 0.1353. Always identify λ carefully — it must match the time/space interval of the question.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q06</span>
+        <span class="q-text">A Poisson process has λ=3 per year. What is the probability of MORE THAN 0 events in one year?</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X &gt; 0) ≈ 0.9502</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Use complement: P(X&gt;0) = 1 − P(X=0)</span></div>
+            <code class="formula">P(X=0) = λ⁰ · e^(−λ) / 0! = e^(−3) ≈ 0.0498</code>
+            <div class="step"><span class="step-num">2</span><span>P(X&gt;0) = 1 − 0.0498 = <span class="highlight">0.9502</span></span></div>
+            <div class="step"><span class="step-num">3</span><span>Key trick: "more than 0" = complement of "exactly 0". The complement rule P(A) = 1 − P(Aᶜ) saves a lot of calculation.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q07</span>
+        <span class="q-text">Using the Geometric distribution with p=0.3, find P(X=4) — the probability the first success occurs on the 4th trial.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=4) ≈ 0.1029</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Geometric PMF: p(x) = (1−p)^(x−1) · p</span></div>
+            <div class="step"><span class="step-num">2</span><span>x=4 means 3 failures then 1 success: (0.7)³ × (0.3)</span></div>
+            <code class="formula">p(4) = (0.7)³ × 0.3 = 0.343 × 0.3 = 0.1029</code>
+            <div class="step"><span class="step-num">3</span><span>Intuition: 3 failures (each prob 0.7) before the first success (prob 0.3). Trials are independent.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q08</span>
+        <span class="q-text">If X ~ Geometric(p=0.25), what is the expected number of trials until the first success?</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">E(X) = 4 trials</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Geometric mean formula: μ = 1/p</span></div>
+            <code class="formula">μ = 1/0.25 = 4</code>
+            <div class="step"><span class="step-num">2</span><span>Interpretation: on average you need 4 trials to get the first success when each trial has a 25% success rate. Lower p → more trials needed.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q09</span>
+        <span class="q-text">X has mean μ=5 and variance σ²=4. Let Y = 3X − 2. Find E(Y) and Var(Y).</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">E(Y) = 13, Var(Y) = 36</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Use linear transformation rules: E(aX+b) = aE(X)+b and Var(aX+b) = a²Var(X)</span></div>
+            <code class="formula">E(Y) = E(3X−2) = 3·E(X) − 2 = 3(5) − 2 = 13</code>
+            <code class="formula">Var(Y) = Var(3X−2) = 3² · Var(X) = 9 × 4 = 36</code>
+            <div class="step"><span class="step-num">2</span><span>Key: adding or subtracting constants NEVER changes variance. Only multiplication by a constant (here 3) scales variance by a² = 9.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q10</span>
+        <span class="q-text">A bakery sells on average 4 loaves per hour (Poisson). What is the probability they sell exactly 2 loaves in the next hour?</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=2) ≈ 0.1465</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Poisson with λ=4, x=2</span></div>
+            <code class="formula">p(2) = 4² · e^(−4) / 2! = 16 × 0.01832 / 2 = 0.1465</code>
+            <div class="step"><span class="step-num">2</span><span>e^(−4) ≈ 0.01832. So p(2) = 16 × 0.01832 / 2 = 0.2931 / 2 = <span class="highlight">0.1465</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q11</span>
+        <span class="q-text">X takes values 1, 2, 3 with equal probability 1/3. This is a discrete uniform distribution. Find the mean and variance.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">μ = 2, σ² = 2/3 ≈ 0.667</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>E(X) = (1)(1/3) + (2)(1/3) + (3)(1/3) = (1+2+3)/3 = 6/3 = <span class="highlight">2</span></span></div>
+            <div class="step"><span class="step-num">2</span><span>E(X²) = (1)(1/3) + (4)(1/3) + (9)(1/3) = 14/3</span></div>
+            <code class="formula">σ² = E(X²) − μ² = 14/3 − 4 = 14/3 − 12/3 = 2/3 ≈ 0.667</code>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q12</span>
+        <span class="q-text">A student has a 60% chance of passing an exam. If they take it 5 times, find P(exactly 3 passes) using the Binomial distribution.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=3) ≈ 0.3456</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>n=5, p=0.6, x=3</span></div>
+            <code class="formula">p(3) = C(5,3) × 0.6³ × 0.4²</code>
+            <div class="step"><span class="step-num">2</span><span>C(5,3) = 10, 0.6³ = 0.216, 0.4² = 0.16</span></div>
+            <div class="step"><span class="step-num">3</span><span>p(3) = 10 × 0.216 × 0.16 = 10 × 0.03456 = <span class="highlight">0.3456</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q13</span>
+        <span class="q-text">The number of accidents at an intersection follows Poisson with λ=1.5 per week. Find P(X=0) — no accidents in a given week.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=0) ≈ 0.2231</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>λ=1.5, x=0</span></div>
+            <code class="formula">p(0) = 1.5⁰ · e^(−1.5) / 0! = e^(−1.5) ≈ 0.2231</code>
+            <div class="step"><span class="step-num">2</span><span>When x=0 the formula simplifies to just e^(−λ). So P(no events) = e^(−λ) for any Poisson distribution.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q14</span>
+        <span class="q-text">A fair coin is flipped 10 times. Find the probability of getting exactly 7 heads.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=7) ≈ 0.1172</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>n=10, p=0.5, x=7</span></div>
+            <code class="formula">p(7) = C(10,7) × 0.5⁷ × 0.5³ = C(10,7) × 0.5¹⁰</code>
+            <div class="step"><span class="step-num">2</span><span>C(10,7) = C(10,3) = 120, 0.5¹⁰ = 1/1024 ≈ 0.000977</span></div>
+            <div class="step"><span class="step-num">3</span><span>p(7) = 120 × 0.000977 = <span class="highlight">0.1172</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q15</span>
+        <span class="q-text">X is distributed with p(1)=0.5, p(2)=0.3, p(3)=0.2. Find F(2) — the CDF at x=2.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">F(2) = P(X ≤ 2) = 0.8</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>CDF: F(x) = P(X ≤ x) = sum of all p(t) where t ≤ x</span></div>
+            <code class="formula">F(2) = p(1) + p(2) = 0.5 + 0.3 = 0.8</code>
+            <div class="step"><span class="step-num">2</span><span>This means 80% of the probability mass falls at values ≤ 2. The CDF always increases (never decreases) from 0 to 1.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q16 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q16</span>
+        <span class="q-text">A website gets attacked on average 3 times per year (Poisson). How many attacks are expected in 4 years? What is the variance over 4 years?</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">E(X) = 12, Var(X) = 12</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Scale λ proportionally: λ over 4 years = 3 × 4 = 12</span></div>
+            <div class="step"><span class="step-num">2</span><span>For Poisson: mean = variance = λ</span></div>
+            <code class="formula">E(X) = Var(X) = λ = 12</code>
+            <div class="step"><span class="step-num">3</span><span>Key: Poisson mean and variance are ALWAYS equal to λ. Scale λ up or down proportionally with the time interval.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q17 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q17</span>
+        <span class="q-text">In a quality control process, 90% of products pass inspection. If 12 products are inspected, what is P(exactly 10 pass)?</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=10) ≈ 0.2301</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>n=12, p=0.9, x=10</span></div>
+            <code class="formula">p(10) = C(12,10) × 0.9¹⁰ × 0.1²</code>
+            <div class="step"><span class="step-num">2</span><span>C(12,10) = C(12,2) = 66, 0.9¹⁰ ≈ 0.3487, 0.1² = 0.01</span></div>
+            <div class="step"><span class="step-num">3</span><span>p(10) = 66 × 0.3487 × 0.01 = 66 × 0.003487 ≈ <span class="highlight">0.2301</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q18 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q18</span>
+        <span class="q-text">A basketball player makes 70% of free throws. Find P(first success on the 5th attempt) using the Geometric distribution.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=5) ≈ 0.00567</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>Geometric: p=0.7, x=5 (first success on 5th attempt)</span></div>
+            <div class="step"><span class="step-num">2</span><span>Wait — the player is GOOD (p=0.7 means 70% success). So "first success on 5th" means 4 misses then a make.</span></div>
+            <code class="formula">p(5) = (1−0.7)^(5−1) × 0.7 = (0.3)⁴ × 0.7</code>
+            <div class="step"><span class="step-num">3</span><span>(0.3)⁴ = 0.0081, × 0.7 = <span class="highlight">0.00567</span>. Very unlikely because this player is good — 4 consecutive misses is rare.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q19 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q19</span>
+        <span class="q-text">From the collection {3, 3, 6, 8, 10}, a value is chosen randomly. Find the mean and variance of X.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">μ = 6, σ² = 6.8</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>PMF: p(3)=2/5, p(6)=1/5, p(8)=1/5, p(10)=1/5 (3 appears twice)</span></div>
+            <code class="formula">μ = 3(2/5) + 6(1/5) + 8(1/5) + 10(1/5) = 6/5 + 6/5 + 8/5 + 10/5 = 30/5 = 6</code>
+            <div class="step"><span class="step-num">2</span><span>E(X²) = 9(2/5) + 36(1/5) + 64(1/5) + 100(1/5) = 18/5 + 36/5 + 64/5 + 100/5 = 218/5 = 43.6</span></div>
+            <code class="formula">σ² = E(X²) − μ² = 43.6 − 36 = 7.6</code>
+            <div class="step"><span class="step-num">3</span><span>Double-check: sample mean of {3,3,6,8,10} = 30/5 = 6 ✓. Sample variance (using n−1) would be different — here we use population formula since all 5 values ARE the population.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q20 -->
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header">
+        <span class="q-num">Q20</span>
+        <span class="q-text">A researcher receives on average 5 emails per hour (Poisson). Find P(X=7) emails in the next hour.</span>
+        <span class="q-toggle">▼</span>
+      </div>
+      <div class="q-tabs">
+        <div class="tab-btns">
+          <button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button>
+          <button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button>
+        </div>
+        <div class="tab-panel active" data-tab="answer">
+          <div class="answer-box">P(X=7) ≈ 0.1044</div>
+        </div>
+        <div class="tab-panel" data-tab="solution">
+          <div class="solution-box">
+            <div class="step"><span class="step-num">1</span><span>λ=5, x=7</span></div>
+            <code class="formula">p(7) = 5⁷ · e^(−5) / 7!</code>
+            <div class="step"><span class="step-num">2</span><span>5⁷ = 78125, e^(−5) ≈ 0.006738, 7! = 5040</span></div>
+            <div class="step"><span class="step-num">3</span><span>p(7) = 78125 × 0.006738 / 5040 = 526.41 / 5040 ≈ <span class="highlight">0.1044</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end chapter -->
+</div><!-- end ch3 page -->
+
+
+<!-- ════════════════════════════════════════════════
+     CHAPTER 4 — CONTINUOUS RANDOM VARIABLES
+════════════════════════════════════════════════ -->
+<div id="ch4" class="page">
+  <div class="intro-box">
+    <strong>Chapter 4 — Continuous Random Variables &amp; Probability Distributions.</strong>
+    Covers PDF, CDF, Uniform, Normal, Exponential distributions, and Reliability functions.
+  </div>
+  <div class="chapter">
+    <div class="chapter-title"><span class="num">CH4</span> Continuous Random Variables</div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q01</span><span class="q-text">X is uniformly distributed between 0 and 8. Find P(X &gt; 5).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &gt; 5) = 3/8 = 0.375</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Uniform(0,8): f(x) = 1/8 for 0 &lt; x &lt; 8</span></div>
+          <code class="formula">P(X &gt; 5) = ∫₅⁸ (1/8) dx = (1/8)(8−5) = 3/8 = 0.375</code>
+          <div class="step"><span class="step-num">2</span><span>Shortcut: for Uniform(a,b), P(X &gt; c) = (b−c)/(b−a) = (8−5)/(8−0) = 3/8</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q02</span><span class="q-text">X ~ N(μ=100, σ=15). Find P(X &lt; 110).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &lt; 110) ≈ 0.7486</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Standardize: Z = (X − μ)/σ = (110 − 100)/15 = 10/15 = 0.67</span></div>
+          <code class="formula">P(X &lt; 110) = P(Z &lt; 0.67) = Φ(0.67) ≈ 0.7486</code>
+          <div class="step"><span class="step-num">2</span><span>Look up Z=0.67 in the standard normal table. The table gives the left-tail area = 0.7486.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q03</span><span class="q-text">X ~ N(μ=100, σ=15). Find P(X &gt; 120).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &gt; 120) ≈ 0.0918</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Z = (120−100)/15 = 1.33</span></div>
+          <code class="formula">P(X &gt; 120) = P(Z &gt; 1.33) = 1 − Φ(1.33) = 1 − 0.9082 = 0.0918</code>
+          <div class="step"><span class="step-num">2</span><span>Key: P(Z &gt; z) = 1 − Φ(z). The Z-table gives left-tail areas, so always complement for right-tail probabilities.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q04</span><span class="q-text">X ~ N(μ=100, σ=15). Find P(90 &lt; X &lt; 130).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(90 &lt; X &lt; 130) ≈ 0.7258</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Standardize both bounds: Z₁=(90−100)/15=−0.67, Z₂=(130−100)/15=2.00</span></div>
+          <code class="formula">P(−0.67 &lt; Z &lt; 2) = Φ(2) − Φ(−0.67) = 0.9772 − 0.2514 = 0.7258</code>
+          <div class="step"><span class="step-num">2</span><span>For P(a &lt; X &lt; b): standardize both, then subtract left-tail areas. Always: P(a&lt;X&lt;b) = Φ(z_b) − Φ(z_a).</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q05</span><span class="q-text">The PDF of X is f(x) = 3x² for 0 &lt; x &lt; 1. Find the mean E(X).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(X) = 3/4 = 0.75</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>E(X) = ∫₀¹ x · f(x) dx = ∫₀¹ x · 3x² dx = ∫₀¹ 3x³ dx</span></div>
+          <code class="formula">= 3 · [x⁴/4]₀¹ = 3 · (1/4) = 3/4</code>
+          <div class="step"><span class="step-num">2</span><span>The anti-derivative of 3x³ is 3x⁴/4. Evaluate from 0 to 1: 3(1)/4 − 3(0)/4 = 3/4.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q06</span><span class="q-text">For the PDF f(x) = 3x² on (0,1), find P(X &lt; 0.5).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &lt; 0.5) = 0.125</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>P(X &lt; 0.5) = ∫₀^0.5 3x² dx</span></div>
+          <code class="formula">= [x³]₀^0.5 = (0.5)³ − 0 = 0.125</code>
+          <div class="step"><span class="step-num">2</span><span>The anti-derivative of 3x² is x³. Evaluate from 0 to 0.5: (0.5)³ = 0.125.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q07</span><span class="q-text">X ~ Exponential with mean = 12 hours. Find P(X &gt; 10) — probability the machine works more than 10 hours before failing.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &gt; 10) ≈ 0.4346</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Mean=12, so λ=1/12. For exponential: P(X &gt; t) = e^(−λt)</span></div>
+          <code class="formula">P(X &gt; 10) = e^(−10/12) = e^(−0.8333) ≈ 0.4346</code>
+          <div class="step"><span class="step-num">2</span><span>The reliability function of the exponential is simply R(t) = e^(−λt). This is the survival probability.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q08</span><span class="q-text">Weights of fruit are normally distributed with μ=150g, σ=20g. What percentage of fruits weigh MORE than 170g?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">≈ 15.87%</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Z = (170−150)/20 = 1.00</span></div>
+          <code class="formula">P(X &gt; 170) = P(Z &gt; 1) = 1 − Φ(1) = 1 − 0.8413 = 0.1587</code>
+          <div class="step"><span class="step-num">2</span><span>About 15.87% of fruits weigh more than 170g. Note 170g is exactly 1 standard deviation above the mean — this is the classic 84th percentile result.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q09</span><span class="q-text">Test scores are N(75, 10). Find the Z-score for a test score of 85.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Z = 1.0</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">Z = (X − μ)/σ = (85 − 75)/10 = 10/10 = 1.0</code>
+          <div class="step"><span class="step-num">1</span><span>Z=1.0 means 85 is exactly 1 standard deviation above the mean. About 84.13% of students scored below 85.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q10</span><span class="q-text">X ~ Uniform(1,5). Find the mean, variance, and P(2 &lt; X &lt; 4).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">μ = 3, σ² = 4/3, P(2&lt;X&lt;4) = 0.5</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">μ = (1+5)/2 = 3</code>
+          <code class="formula">σ² = (5−1)²/12 = 16/12 = 4/3 ≈ 1.333</code>
+          <code class="formula">P(2&lt;X&lt;4) = (4−2)/(5−1) = 2/4 = 0.5</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q11</span><span class="q-text">Battery lifespan is exponential with mean 2 years. Find P(X &lt; 1) — battery lasts less than 1 year.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &lt; 1) ≈ 0.3935</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Mean=2, so λ=0.5. CDF of exponential: F(t) = 1 − e^(−λt)</span></div>
+          <code class="formula">P(X &lt; 1) = F(1) = 1 − e^(−0.5×1) = 1 − e^(−0.5) = 1 − 0.6065 = 0.3935</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q12</span><span class="q-text">A machine has mean time to failure of 3 years (exponential). Find its reliability at t=1 year — R(1).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">R(1) ≈ 0.7165</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Mean=3 → λ=1/3. Reliability = survival function = R(t) = e^(−λt)</span></div>
+          <code class="formula">R(1) = e^(−1/3) = e^(−0.333) ≈ 0.7165</code>
+          <div class="step"><span class="step-num">2</span><span>About 71.65% chance the machine survives beyond 1 year without failure.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q13</span><span class="q-text">A factory produces N(200, 15) units per day. Find P(X &lt; 190).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &lt; 190) ≈ 0.2525</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Z = (190−200)/15 = −10/15 = −0.67</span></div>
+          <code class="formula">P(X &lt; 190) = Φ(−0.67) ≈ 0.2514</code>
+          <div class="step"><span class="step-num">2</span><span>Use symmetry: Φ(−0.67) = 1 − Φ(0.67) = 1 − 0.7486 = 0.2514. About 25% of days have fewer than 190 units produced.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q14</span><span class="q-text">A bus arrives every 15 minutes on average (exponential). Find P(bus arrives in less than 10 minutes).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &lt; 10) ≈ 0.4866</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Mean=15 minutes → λ=1/15</span></div>
+          <code class="formula">P(X &lt; 10) = 1 − e^(−10/15) = 1 − e^(−0.667) = 1 − 0.5134 = 0.4866</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q15</span><span class="q-text">X is uniform on [30, 50]. Find P(X &lt; 40).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X &lt; 40) = 0.5</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">P(X &lt; 40) = (40−30)/(50−30) = 10/20 = 0.5</code>
+          <div class="step"><span class="step-num">1</span><span>40 is the midpoint of [30,50], so exactly half the distribution is below it. Intuitively: half the rental prices are below $40.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q16</span><span class="q-text">For the PDF f(x) = 3x² on (0,1), find the CDF F(x).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">F(x) = x³ for 0 &lt; x &lt; 1</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">F(x) = ∫₀ˣ 3t² dt = [t³]₀ˣ = x³</code>
+          <div class="step"><span class="step-num">1</span><span>The CDF is the integral of the PDF from the lower bound to x. Check: F(0)=0 and F(1)=1 ✓. This is a right-skewed distribution (more mass near x=1).</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q17</span><span class="q-text">A product has exponential lifetime with standard deviation = 10 years. Find reliability R(4).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">R(4) ≈ 0.6703</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>For exponential: mean = SD = 1/λ. So SD=10 → λ=0.1</span></div>
+          <code class="formula">R(4) = e^(−λt) = e^(−0.1×4) = e^(−0.4) ≈ 0.6703</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q18</span><span class="q-text">A student picks uniformly from [1,100]. Find P(20 &lt; X &lt; 50).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(20 &lt; X &lt; 50) = 0.30</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">P(20&lt;X&lt;50) = (50−20)/(100−1) ≈ 30/99 ≈ 0.303</code>
+          <div class="step"><span class="step-num">1</span><span>If treating as continuous Uniform(1,100): (50−20)/(100−1) ≈ 0.303. If treating as integers 1 to 100 inclusive: 30/100 = 0.30.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q19</span><span class="q-text">A system has mean failure time of 8 months (exponential). Find P(system works &gt; 5 months).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">R(5) ≈ 0.5353</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Mean=8 → λ=1/8</span></div>
+          <code class="formula">R(5) = e^(−5/8) = e^(−0.625) ≈ 0.5353</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q20</span><span class="q-text">X ~ N(μ=75, σ=10). What score is at the 90th percentile?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">x ≈ 87.8</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Find z such that Φ(z) = 0.90. From tables: z ≈ 1.28</span></div>
+          <code class="formula">x = μ + z·σ = 75 + 1.28 × 10 = 75 + 12.8 = 87.8</code>
+          <div class="step"><span class="step-num">2</span><span>Reverse the Z formula: x = μ + z·σ. The 90th percentile is 87.8 — 90% of students scored below this.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- end ch4 -->
+
+
+<!-- ════════════════════════════════════════════════
+     CHAPTER 5 — JOINT DISTRIBUTIONS
+════════════════════════════════════════════════ -->
+<div id="ch5" class="page">
+  <div class="intro-box">
+    <strong>Chapter 5 — Joint Probability Distributions.</strong>
+    Covers joint PMFs, marginal distributions, conditional distributions, independence, covariance, correlation, and linear functions of random variables.
+  </div>
+  <div class="chapter">
+    <div class="chapter-title"><span class="num">CH5</span> Joint Probability Distributions</div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q01</span><span class="q-text">X and Y have joint PMF: f(1,1)=0.1, f(1,2)=0.2, f(2,1)=0.3, f(2,2)=0.4. Find the marginal PMF of X.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X=1)=0.3, P(X=2)=0.7</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Sum over all values of Y for each value of X (sum across rows)</span></div>
+          <code class="formula">P(X=1) = f(1,1) + f(1,2) = 0.1 + 0.2 = 0.3</code>
+          <code class="formula">P(X=2) = f(2,1) + f(2,2) = 0.3 + 0.4 = 0.7</code>
+          <div class="step"><span class="step-num">2</span><span>Check: 0.3 + 0.7 = 1 ✓. The marginal distribution ignores Y entirely and looks only at X's distribution.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q02</span><span class="q-text">Using the same joint PMF from Q01, find the conditional PMF of Y given X=1.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(Y=1|X=1) = 1/3, P(Y=2|X=1) = 2/3</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Conditional PMF: f(y|x) = f(x,y) / f_X(x)</span></div>
+          <code class="formula">P(Y=1|X=1) = f(1,1)/P(X=1) = 0.1/0.3 = 1/3</code>
+          <code class="formula">P(Y=2|X=1) = f(1,2)/P(X=1) = 0.2/0.3 = 2/3</code>
+          <div class="step"><span class="step-num">2</span><span>Check: 1/3 + 2/3 = 1 ✓. The conditional distribution sums to 1 and describes Y's behavior restricted to cases where X=1.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q03</span><span class="q-text">Using the joint PMF from Q01, are X and Y independent?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">No — X and Y are NOT independent</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Test: check if f(x,y) = f_X(x) × f_Y(y) for all x,y</span></div>
+          <div class="step"><span class="step-num">2</span><span>Marginals: P(X=1)=0.3, P(X=2)=0.7, P(Y=1)=0.4, P(Y=2)=0.6</span></div>
+          <code class="formula">f_X(1) × f_Y(1) = 0.3 × 0.4 = 0.12 ≠ f(1,1) = 0.1</code>
+          <div class="step"><span class="step-num">3</span><span>Since 0.12 ≠ 0.10, the product of marginals ≠ joint PMF. Therefore NOT independent. ONE failure is enough to conclude dependence.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q04</span><span class="q-text">E(X)=2, E(Y)=3, E(XY)=7. Find Cov(X,Y).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Cov(X,Y) = 1</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">Cov(X,Y) = E(XY) − E(X)·E(Y) = 7 − (2)(3) = 7 − 6 = 1</code>
+          <div class="step"><span class="step-num">1</span><span>Positive covariance means X and Y tend to move in the same direction. When X is above its mean, Y tends to be above its mean too.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q05</span><span class="q-text">Cov(X,Y)=1, Var(X)=4, Var(Y)=9. Find the correlation ρ(X,Y).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">ρ = 1/6 ≈ 0.167</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">ρ = Cov(X,Y) / (σ_X · σ_Y) = 1 / (√4 · √9) = 1/(2·3) = 1/6</code>
+          <div class="step"><span class="step-num">1</span><span>ρ=0.167 indicates a weak positive linear relationship. The correlation is always between −1 and +1 and has no units.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q06</span><span class="q-text">X and Y are independent with E(X)=5, E(Y)=3, Var(X)=2, Var(Y)=4. Find E(2X+Y) and Var(2X+Y).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(2X+Y) = 13, Var(2X+Y) = 12</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">E(2X+Y) = 2E(X) + E(Y) = 2(5) + 3 = 13</code>
+          <code class="formula">Var(2X+Y) = 4·Var(X) + Var(Y) = 4(2) + 4 = 12</code>
+          <div class="step"><span class="step-num">1</span><span>Since X and Y are independent: Cov(X,Y)=0, so the variance formula simplifies. Note coefficient 2 becomes 2²=4 for variance.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q07</span><span class="q-text">E(X)=2, Var(X)=3. Find E(4X), Var(4X), E(X+5), Var(X−6).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(4X)=8, Var(4X)=48, E(X+5)=7, Var(X−6)=3</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">E(4X) = 4·E(X) = 4(2) = 8</code>
+          <code class="formula">Var(4X) = 4²·Var(X) = 16(3) = 48</code>
+          <code class="formula">E(X+5) = E(X)+5 = 7</code>
+          <code class="formula">Var(X−6) = Var(X) = 3  (constants don't affect variance)</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q08</span><span class="q-text">X ~ N(10,2) and Y ~ N(8,3) are independent. Find the distribution of X+Y and P(X+Y &gt; 15).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">X+Y ~ N(18,5), P(X+Y&gt;15) ≈ 0.9099</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Sum of independent normals is normal: mean = 10+8=18, variance = 2+3=5</span></div>
+          <code class="formula">X+Y ~ N(18, 5)</code>
+          <div class="step"><span class="step-num">2</span><span>Z = (15−18)/√5 = −3/2.236 = −1.342</span></div>
+          <code class="formula">P(T&gt;15) = P(Z &gt; −1.342) = 1 − Φ(−1.342) = Φ(1.342) ≈ 0.9101</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q09</span><span class="q-text">X₁,...,X₁₀₀ are i.i.d. with mean μ=50 and σ=10. Find E(X̄) and SD(X̄).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(X̄) = 50, SD(X̄) = 1</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">E(X̄) = μ = 50</code>
+          <code class="formula">SD(X̄) = σ/√n = 10/√100 = 10/10 = 1</code>
+          <div class="step"><span class="step-num">1</span><span>The sample mean is unbiased (same mean as population) and has a much smaller spread (divided by √n). With n=100 the standard error is just 1 unit.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q10</span><span class="q-text">Joint PMF: f(0,0)=0.25, f(0,1)=0.25, f(1,0)=0.25, f(1,1)=0.25. Are X and Y independent?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Yes — X and Y ARE independent</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Marginals: P(X=0)=0.5, P(X=1)=0.5, P(Y=0)=0.5, P(Y=1)=0.5</span></div>
+          <code class="formula">f_X(x)·f_Y(y) = 0.5×0.5 = 0.25 = f(x,y) for all (x,y) ✓</code>
+          <div class="step"><span class="step-num">2</span><span>Since the product of marginals equals the joint PMF for every combination, X and Y are independent. This is like two fair coin flips.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q11</span><span class="q-text">E(X)=3, E(Y)=4, Cov(X,Y)=−2, Var(X)=5, Var(Y)=6. Find Var(X+Y).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Var(X+Y) = 7</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">Var(X+Y) = Var(X) + Var(Y) + 2·Cov(X,Y)</code>
+          <code class="formula">= 5 + 6 + 2(−2) = 11 − 4 = 7</code>
+          <div class="step"><span class="step-num">1</span><span>Negative covariance REDUCES the variance of the sum — the two variables partially cancel each other's fluctuations. This is the principle behind diversification in finance.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q12</span><span class="q-text">E(X)=2, Var(X)=3. Find E(3X−2) and Var(3X−2).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(3X−2) = 4, Var(3X−2) = 27</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">E(3X−2) = 3E(X) − 2 = 3(2) − 2 = 4</code>
+          <code class="formula">Var(3X−2) = 3²·Var(X) = 9(3) = 27</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q13</span><span class="q-text">What does it mean for Cov(X,Y) = 0? Does it guarantee independence?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Zero covariance means no LINEAR relationship, but does NOT guarantee independence.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Cov(X,Y)=0 means there is no linear relationship between X and Y. X and Y are called "uncorrelated."</span></div>
+          <div class="step"><span class="step-num">2</span><span>However, a nonlinear relationship can still exist. Example: Y = X² where X ~ N(0,1). Cov(X,Y) = E(X³) − E(X)E(X²) = 0, but clearly Y depends on X.</span></div>
+          <div class="step"><span class="step-num">3</span><span>EXCEPTION: If X and Y are JOINTLY NORMAL and Cov=0, then they ARE independent. The implication goes both ways only for joint normals.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q14</span><span class="q-text">X and Y have joint PMF table below. Find E(XY). f(0,1)=1/4, f(0,2)=1/8, f(0,3)=1/8, f(2,1)=0, f(2,2)=1/8, f(2,3)=0, f(4,1)=1/4, f(4,2)=0, f(4,3)=1/8.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(XY) = 3</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>E(XY) = ∑∑ x·y·f(x,y) — multiply x times y times joint probability for every cell</span></div>
+          <code class="formula">= 0·1·(1/4) + 0·2·(1/8) + 0·3·(1/8) + 2·2·(1/8) + 4·1·(1/4) + 4·3·(1/8)</code>
+          <code class="formula">= 0 + 0 + 0 + 0.5 + 1 + 1.5 = 3</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q15</span><span class="q-text">n=64 i.i.d. samples from exponential with mean=2. What is the approximate distribution of X̄ by CLT?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">X̄ ~ approximately N(2, 0.0625), SD = 0.25</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Exponential mean=SD=2, so σ=2. CLT: X̄ ~ N(μ, σ²/n)</span></div>
+          <code class="formula">X̄ ~ N(2, 4/64) = N(2, 0.0625)</code>
+          <code class="formula">SE = σ/√n = 2/8 = 0.25</code>
+          <div class="step"><span class="step-num">2</span><span>Even though exponential is skewed, with n=64 the CLT guarantees approximate normality of the sample mean.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q16</span><span class="q-text">From Q15, find P(X̄ &gt; 1.8).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">P(X̄ &gt; 1.8) ≈ 0.7881</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>X̄ ~ N(2, 0.25). Z = (1.8−2)/0.25 = −0.8</span></div>
+          <code class="formula">P(X̄&gt;1.8) = P(Z&gt;−0.8) = 1−Φ(−0.8) = 1−0.2119 = 0.7881</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q17</span><span class="q-text">X has marginal PMF: P(X=0)=1/2, P(X=2)=1/8, P(X=4)=3/8. Find E(X) and Var(X).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(X) = 1.75, Var(X) = 3.4375</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">E(X) = 0(1/2) + 2(1/8) + 4(3/8) = 0 + 0.25 + 1.5 = 1.75</code>
+          <code class="formula">E(X²) = 0(1/2) + 4(1/8) + 16(3/8) = 0 + 0.5 + 6 = 6.5</code>
+          <code class="formula">Var(X) = 6.5 − 1.75² = 6.5 − 3.0625 = 3.4375</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q18</span><span class="q-text">ρ(X,Y) = 0.8. Does this mean X causes Y? Explain.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">No. Correlation NEVER implies causation.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>ρ=0.8 means a strong positive LINEAR association. When X is large, Y tends to be large too.</span></div>
+          <div class="step"><span class="step-num">2</span><span>But both X and Y could be driven by a hidden third variable Z (confounding). Or the relationship could be coincidental (spurious correlation).</span></div>
+          <div class="step"><span class="step-num">3</span><span>Classic example: ice cream sales and drowning rates are highly correlated. Both are driven by summer temperature — neither causes the other.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q19</span><span class="q-text">X and Y are independent, each with mean 5 and variance 4. Find Var(X−Y).</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Var(X−Y) = 8</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">Var(X−Y) = Var(X) + (−1)²Var(Y) = 4 + 1·4 = 8</code>
+          <div class="step"><span class="step-num">1</span><span>Surprise: Var(X−Y) = Var(X+Y) when independent! Subtracting two independent variables INCREASES variance just like adding. The −1 coefficient squares to +1.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q20</span><span class="q-text">The mean of S² (sample variance from n i.i.d. samples with true variance σ²) equals what?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">E(S²) = σ²</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>S² = ∑(Xᵢ−X̄)²/(n−1) is an UNBIASED estimator of σ²</span></div>
+          <code class="formula">E(S²) = σ²</code>
+          <div class="step"><span class="step-num">2</span><span>This is WHY we divide by n−1 and not n. Dividing by n would give E(biased estimator) = σ²(n−1)/n &lt; σ², which systematically underestimates σ².</span></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- end ch5 -->
+
+
+<!-- ════════════════════════════════════════════════
+     CHAPTER 6 — DESCRIPTIVE STATISTICS
+════════════════════════════════════════════════ -->
+<div id="ch6" class="page">
+  <div class="intro-box">
+    <strong>Chapter 6 — Descriptive Statistics.</strong>
+    Covers numerical summaries, stem-and-leaf plots, histograms, box plots, scatter diagrams, and correlation coefficients.
+  </div>
+  <div class="chapter">
+    <div class="chapter-title"><span class="num">CH6</span> Descriptive Statistics</div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q01</span><span class="q-text">Data: {800, 820, 900, 950, 780, 690, 860, 880}. Find the sample mean and range.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">x̄ = 835, Range = 260</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">x̄ = (800+820+900+950+780+690+860+880)/8 = 6680/8 = 835</code>
+          <code class="formula">Range = Max − Min = 950 − 690 = 260</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q02</span><span class="q-text">For data {800, 820, 900, 950, 780, 690, 860, 880} with x̄=835, calculate the sample variance s².</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">s² ≈ 6514.29, s ≈ 80.71</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Squared deviations: (800−835)²=1225, (820−835)²=225, (900−835)²=4225, (950−835)²=13225, (780−835)²=3025, (690−835)²=21025, (860−835)²=625, (880−835)²=2025</span></div>
+          <code class="formula">SS = 1225+225+4225+13225+3025+21025+625+2025 = 45600</code>
+          <code class="formula">s² = SS/(n−1) = 45600/7 ≈ 6514.29</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q03</span><span class="q-text">Data sorted: {2, 5, 7, 8, 10, 12, 15, 18, 20, 25}. Find Q1, Q2 (median), and Q3.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Q1 = 7, Q2 = 11, Q3 = 18</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>n=10, even number. Median = average of 5th and 6th values = (10+12)/2 = 11</span></div>
+          <div class="step"><span class="step-num">2</span><span>Lower half: {2,5,7,8,10} → Q1 = middle value = 7</span></div>
+          <div class="step"><span class="step-num">3</span><span>Upper half: {12,15,18,20,25} → Q3 = middle value = 18</span></div>
+          <code class="formula">IQR = Q3 − Q1 = 18 − 7 = 11</code>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q04</span><span class="q-text">For the data in Q03, identify any outliers using the 1.5×IQR rule.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">No outliers. All values within [−9.5, 34.5]</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">Lower fence = Q1 − 1.5×IQR = 7 − 1.5(11) = 7 − 16.5 = −9.5</code>
+          <code class="formula">Upper fence = Q3 + 1.5×IQR = 18 + 1.5(11) = 18 + 16.5 = 34.5</code>
+          <div class="step"><span class="step-num">1</span><span>All data values (min=2, max=25) fall within [−9.5, 34.5]. No outliers exist in this dataset.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q05</span><span class="q-text">What does a right-skewed boxplot look like, and what does it tell you about the data?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Right-skewed: longer upper whisker (Q3 to Max) than lower whisker (Min to Q1)</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Right skew means the data has a long tail toward larger values. Most data clusters at lower values but a few large values pull the distribution right.</span></div>
+          <div class="step"><span class="step-num">2</span><span>Visual: the line from Q3 to the maximum is longer than the line from Q1 to the minimum. The median is typically closer to Q1 than Q3.</span></div>
+          <div class="step"><span class="step-num">3</span><span>For right-skewed data: Mean &gt; Median &gt; Mode. Income distributions are a classic example.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q06</span><span class="q-text">Data: x̄=15.22, ȳ=3.79, ∑xᵢyᵢ=1154.93, ∑xᵢ²=4708.82, ∑yᵢ²=287.37, n=20. Find the correlation coefficient r.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">r ≈ 0.349</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">r = [∑xᵢyᵢ − n·x̄·ȳ] / [√(∑xᵢ²−n·x̄²) · √(∑yᵢ²−n·ȳ²)]</code>
+          <div class="step"><span class="step-num">1</span><span>Numerator: 1154.93 − 20(15.22)(3.79) = 1154.93 − 1153.67 = 1.26</span></div>
+          <div class="step"><span class="step-num">2</span><span>Denom part 1: √(4708.82 − 20×15.22²) = √(4708.82−4632.97) = √75.85 = 8.71</span></div>
+          <div class="step"><span class="step-num">3</span><span>Denom part 2: √(287.37 − 20×3.79²) = √(287.37−287.28) = √0.09 ≈ 0.30. Wait — recalculate: 3.7885²=14.3527, 20×14.3527=287.05, 287.37−287.05=0.32, √0.32≈0.566. r≈1.26/(8.71×0.566)≈<span class="highlight">0.349</span></span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q07</span><span class="q-text">In R, what function finds the 95th percentile of a dataset x? Write the code.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">quantile(x, 0.95)</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">quantile(x, 0.95)   # 95th percentile</code>
+          <code class="formula">quantile(x, 0.25)   # Q1 (25th percentile)</code>
+          <code class="formula">quantile(x, 0.50)   # Q2 / Median</code>
+          <code class="formula">quantile(x, 0.75)   # Q3 (75th percentile)</code>
+          <div class="step"><span class="step-num">1</span><span>The second argument p is the probability between 0 and 1. summary(x) gives all quartiles plus mean at once.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q08</span><span class="q-text">Data: {3, 7, 7, 7, 8, 9, 10, 12, 15}. What is the median?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Median = 8</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>n=9 (odd). Median = middle value = 5th value in sorted order</span></div>
+          <div class="step"><span class="step-num">2</span><span>Sorted: 3, 7, 7, 7, <span class="highlight">8</span>, 9, 10, 12, 15. The 5th value is 8.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q09</span><span class="q-text">Why is sample variance divided by n−1 instead of n?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">To make s² an unbiased estimator of σ² — corrects for using x̄ instead of μ</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>When we calculate deviations from x̄ (sample mean) instead of μ (true mean), deviations are artificially small — x̄ is as close as possible to the data by definition.</span></div>
+          <div class="step"><span class="step-num">2</span><span>Dividing by n would produce E(σ̂²) = σ²(n−1)/n &lt; σ² — systematically underestimates variance.</span></div>
+          <div class="step"><span class="step-num">3</span><span>Dividing by n−1 corrects this: E(s²) = σ². Also: calculating x̄ from n observations uses up 1 degree of freedom, leaving n−1 independent deviations.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q10</span><span class="q-text">r = −0.87 between two variables. Interpret this value.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Strong negative linear relationship. R² = 0.757 → 75.7% of variation explained.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>r = −0.87: negative means as X increases, Y tends to DECREASE. Magnitude 0.87 is strong (close to −1).</span></div>
+          <div class="step"><span class="step-num">2</span><span>R² = (−0.87)² = 0.7569. So X explains about 75.7% of the variation in Y.</span></div>
+          <div class="step"><span class="step-num">3</span><span>Example: as age of car increases, resale value decreases — this would show strong negative correlation.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q11</span><span class="q-text">In R, write code to create a histogram of vector x with a title "My Histogram" and blue bars.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">hist(x, main="My Histogram", col="blue", xlab="x")</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">hist(x, main="My Histogram", col="blue", xlab="x", ylab="Count")</code>
+          <div class="step"><span class="step-num">1</span><span>Key arguments: main = title, col = bar color, xlab/ylab = axis labels, breaks = number of bins (optional). Histograms show the shape and spread of a single continuous variable.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q12</span><span class="q-text">What does the IQR measure and how is it calculated?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">IQR = Q3 − Q1. Measures the spread of the middle 50% of data.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>IQR is the distance between the 75th and 25th percentiles. It captures where the "middle half" of the data lives.</span></div>
+          <div class="step"><span class="step-num">2</span><span>ADVANTAGE over range: not affected by outliers. A single extreme value cannot change Q1 or Q3 significantly.</span></div>
+          <code class="formula">IQR = Q3 − Q1</code>
+          <div class="step"><span class="step-num">3</span><span>In R: IQR(x) or manually: quantile(x,0.75) − quantile(x,0.25)</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q13</span><span class="q-text">Data has mean x̄=50 and median=35. What shape is this distribution likely to be?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Right-skewed (positively skewed). Mean &gt; Median.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>When Mean &gt; Median: distribution is right-skewed. Large values pull the mean upward but don't affect the median as much.</span></div>
+          <div class="step"><span class="step-num">2</span><span>Rule of thumb: Left-skew → Mean &lt; Median. Symmetric → Mean ≈ Median. Right-skew → Mean &gt; Median.</span></div>
+          <div class="step"><span class="step-num">3</span><span>Real example: income data is right-skewed because a few billionaires pull the mean far above the median.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q14</span><span class="q-text">In a stem-and-leaf plot, stems represent tens digits and leaves represent units digits. What value does "7 | 6" represent?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">76</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>Stem "7" = tens digit (70), Leaf "6" = units digit (6). Combined: 76.</span></div>
+          <div class="step"><span class="step-num">2</span><span>Stem-and-leaf plots preserve actual data values while showing distribution shape — unlike histograms which bin data. They work well for small datasets (n &lt; 100).</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q15</span><span class="q-text">r = 0.15 between study hours and GPA. What does this suggest?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Very weak positive linear relationship. Study hours explains only ~2.25% of GPA variation.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>r=0.15 is very weak. R² = 0.15² = 0.0225 → only 2.25% of GPA variation is explained by hours studied.</span></div>
+          <div class="step"><span class="step-num">2</span><span>This suggests other factors (intelligence, quality of study, difficulty of courses, sleep) explain far more of GPA than raw hours studied.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q16</span><span class="q-text">Write R code to create a comparative boxplot of a variable Y by group G in a dataframe df.</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">boxplot(Y ~ G, data=df)</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">boxplot(Y ~ G, data=df, main="Title", col=c("blue","red"))</code>
+          <div class="step"><span class="step-num">1</span><span>The tilde (~) formula: Y ~ G means "Y as a function of G." This creates one box per group level. Add col= for colors, main= for title, xlab/ylab for axis labels.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q17</span><span class="q-text">Data {5, 5, 5, 5, 5}. What are the mean, variance, and standard deviation?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Mean = 5, Variance = 0, SD = 0</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>All values are identical so x̄=5. Every deviation (xᵢ−x̄) = 5−5 = 0.</span></div>
+          <code class="formula">s² = ∑(xᵢ−x̄)²/(n−1) = 0/(n−1) = 0</code>
+          <div class="step"><span class="step-num">2</span><span>Zero variance means NO variability — every observation is the same. This is the minimum possible variance.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q18</span><span class="q-text">A scatterplot shows a curved U-shape pattern. Would r = 0.05 be misleading? Why?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Yes — r only measures LINEAR relationships. Strong nonlinear relationships can have r ≈ 0.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>A U-shape is a strong NONLINEAR (quadratic) relationship. The Pearson r only detects linear patterns.</span></div>
+          <div class="step"><span class="step-num">2</span><span>In a perfect U-shape, the positive and negative sides cancel out, producing r ≈ 0 despite a perfect relationship. r=0.05 here would incorrectly suggest NO relationship.</span></div>
+          <div class="step"><span class="step-num">3</span><span>Lesson: ALWAYS plot your data before calculating r. The plot reveals what r cannot tell you.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q19</span><span class="q-text">In R, what is the difference between var(x) and the population variance? Which does R calculate?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">R calculates SAMPLE variance using n−1. Population variance uses n.</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <code class="formula">var(x) in R  →  ∑(xᵢ−x̄)²/(n−1)   [sample variance]</code>
+          <code class="formula">Population variance  →  ∑(xᵢ−μ)²/n   [R does NOT compute this directly]</code>
+          <div class="step"><span class="step-num">1</span><span>If you have the entire population and want σ², use: var(x) × (n−1)/n. In most statistical work you are working with samples, so var(x) is appropriate.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+    <div class="q-card" onclick="toggleQ(this)">
+      <div class="q-header"><span class="q-num">Q20</span><span class="q-text">A time series plot shows an upward trend with regular peaks and valleys. What two features does this describe?</span><span class="q-toggle">▼</span></div>
+      <div class="q-tabs"><div class="tab-btns"><button class="tab-btn active" onclick="switchTab(event,'answer')">Answer</button><button class="tab-btn" onclick="switchTab(event,'solution')">How to Solve</button></div>
+        <div class="tab-panel active" data-tab="answer"><div class="answer-box">Linear trend (increasing) + Cyclic variation (seasonal pattern)</div></div>
+        <div class="tab-panel" data-tab="solution"><div class="solution-box">
+          <div class="step"><span class="step-num">1</span><span>TREND: the overall long-term direction of the data (here: upward/positive). The general level is increasing over time.</span></div>
+          <div class="step"><span class="step-num">2</span><span>CYCLIC VARIATION: regular repeating fluctuations around the trend (the peaks and valleys). Could be seasonal (quarterly sales, monthly temperatures) or other periodic patterns.</span></div>
+          <div class="step"><span class="step-num">3</span><span>When examining time series: always look for trend direction, cyclic patterns, sudden breaks or shifts, and outlier time periods.</span></div>
+        </div></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- end ch6 -->
+
+</main>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function toggleQ(card) {
+    if (event.target.classList.contains('tab-btn')) return;
+    card.classList.toggle('open');
+  }
+
+  function switchTab(e, tabName) {
+    e.stopPropagation();
+    const card = e.target.closest('.q-card');
+    card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    e.target.classList.add('active');
+    card.querySelectorAll('.tab-panel').forEach(p => {
+      if (p.dataset.tab === tabName) p.classList.add('active');
+    });
+  }
+</script>
+</body>
+</html>
